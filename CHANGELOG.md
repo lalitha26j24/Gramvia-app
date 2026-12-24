@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [78ef7a9] - 2026-12-24 15:16:31 IST
+
+- **Progression**: `b03c9b6` --> `65e77d6` --> `78ef7a9`
+- **Old Commit Hash**: `b03c9b6`
+- **New Commit Hash**: `78ef7a9`
+- **Timestamp (IST)**: `2026-12-24 15:16:31 IST`
+- **Commit Message**: `feat(phase-16): add personal activity tracker, reminders, timeline, and export`
+
+### Progression Summary
+Implemented Phase 16 (Application Tracking, Notifications, and Follow-Ups) in `Source-Code/` with new `TrackedApplication`, `StatusTimelineEvent`, `FollowUpReminder`, and `NotificationPreferences` types.
+Added `src/services/activityTracker.ts` with honest manual vs. verified status labeling, ISO date validation, overdue/due-soon urgency checks, unified chronological history, and text/PDF export helpers.
+Extended `AppContext` for offline persistence and upgraded `src/app/(tabs)/activity.tsx` into a 5-section tracker (Overview, Apps, Reminders, History, Alerts), plus unit tests and `docs/PHASE_16_TRACKING.md`.
+Verified `tsc --noEmit` (0 errors), ESLint (0 errors), Jest (3/3 suites, 15/15 tests passed), and Expo web export (992 modules, 20 route bundles).
+
+### Keylogger Report
+`setup/keylogger/Windows/logs/` contains five local session logs from 2026-12-24; newest file is `2026-12-24__15-02-46.log` (102 B) following `2026-12-24__14-47-42.log` (5.8 KB).
+Log files remain strictly local and gitignored; no raw keystrokes are copied into this changelog.
+Phase 16 implementation, unit tests, and verification runs were performed through the AI coding assistant.
+
+---
+
 ## [b03c9b6] - 2026-12-24 14:59:32 IST
 
 - **Progression**: `c11ce28` --> `1418c14` --> `b03c9b6`
