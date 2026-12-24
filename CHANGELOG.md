@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [9ecbf58] - 2026-12-24 15:37:18 IST
+
+- **Progression**: `78ef7a9` --> `f884fb8` --> `9ecbf58`
+- **Old Commit Hash**: `78ef7a9`
+- **New Commit Hash**: `9ecbf58`
+- **Timestamp (IST)**: `2026-12-24 15:37:18 IST`
+- **Commit Message**: `feat(phase-17): add office finder, smart location routing, and map links`
+
+### Progression Summary
+Implemented Phase 17 (Government Office Finder and Smart Location Routing) in `Source-Code/` by expanding `GovOffice` and `GOVERNMENT_OFFICES` to cover Gram Panchayat, BDO, District Panchayat (DRDA), e-Sevai, Taluk Office, CRSTN, Agriculture Extension, PHC, and Collectorate / CM Helpline.
+Added `src/services/officeRouting.ts` with honest haversine distance calculation (no fake building GPS coordinates), safe district-scoped Google Maps search and directions links, and jurisdiction-aware smart office routing.
+Upgraded `src/app/offices.tsx` with Smart Office Router and All Offices Directory modes, all 38 Tamil Nadu districts, 4 local body types, and optional GPS permission flow, plus unit tests and `docs/PHASE_17_OFFICES.md`.
+Verified `tsc --noEmit` (0 errors), ESLint (0 errors), Jest (4/4 suites, 19/19 tests passed), and Expo web export (993 modules, 20 route bundles).
+
+### Keylogger Report
+`setup/keylogger/Windows/logs/` contains five local session logs from 2026-12-24; newest file is `2026-12-24__15-02-46.log` (102 B) following `2026-12-24__14-47-42.log` (5.8 KB).
+Log files remain local and gitignored; no raw keystrokes are copied into this changelog.
+Phase 17 implementation, tests, and verification runs were performed through the AI coding assistant.
+
+---
+
 ## [78ef7a9] - 2026-12-24 15:16:31 IST
 
 - **Progression**: `b03c9b6` --> `65e77d6` --> `78ef7a9`
