@@ -2,23 +2,47 @@ import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
-import { APP_INFO } from '@/constants/app';
-import { COLORS } from '@/theme/tokens';
+import { I18nProvider } from '@/i18n/I18nContext';
+import { AppProvider } from '@/store/AppContext';
+import { ThemeProvider, useAppTheme } from '@/theme/ThemeContext';
+
+function ThemedRootStack() {
+  const { colors } = useAppTheme();
+
+  return (
+    <>
+      <StatusBar style={colors.statusBarStyle} />
+      <Stack
+        screenOptions={{
+          headerShown: false,
+          contentStyle: { backgroundColor: colors.background },
+        }}
+      >
+        <Stack.Screen name="(tabs)" />
+        <Stack.Screen name="onboarding" options={{ presentation: 'modal' }} />
+        <Stack.Screen name="search" />
+        <Stack.Screen name="readiness" />
+        <Stack.Screen name="letters" />
+        <Stack.Screen name="schemes" />
+        <Stack.Screen name="documents" />
+        <Stack.Screen name="offices" />
+        <Stack.Screen name="guide/[id]" />
+        <Stack.Screen name="service/[id]" />
+      </Stack>
+    </>
+  );
+}
 
 export default function RootLayout() {
   return (
     <SafeAreaProvider>
-      <StatusBar style="dark" />
-      <Stack
-        screenOptions={{
-          headerStyle: { backgroundColor: COLORS.surface },
-          headerTintColor: COLORS.primaryDark,
-          headerTitleStyle: { fontWeight: '700' },
-          contentStyle: { backgroundColor: COLORS.background },
-        }}
-      >
-        <Stack.Screen name="index" options={{ title: APP_INFO.name }} />
-      </Stack>
+      <ThemeProvider>
+        <I18nProvider>
+          <AppProvider>
+            <ThemedRootStack />
+          </AppProvider>
+        </I18nProvider>
+      </ThemeProvider>
     </SafeAreaProvider>
   );
 }
