@@ -1,0 +1,10 @@
+node_modules/
+.expo/
+dist/
+web-build/
+coverage/
+ios/
+android/
+expo-env.d.ts
+*.tsbuildinfo
+package-lock.json

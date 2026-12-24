@@ -1,0 +1,43 @@
+{
+  "expo": {
+    "name": "Gramvia",
+    "slug": "gramvia",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./src/assets/images/icon.png",
+    "scheme": "gramvia",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./src/assets/images/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#F8FAF8"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "in.gramvia.app"
+    },
+    "android": {
+      "package": "in.gramvia.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#1B5E3A",
+        "foregroundImage": "./src/assets/images/android-icon-foreground.png",
+        "backgroundImage": "./src/assets/images/android-icon-background.png",
+        "monochromeImage": "./src/assets/images/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "favicon": "./src/assets/images/favicon.png"
+    },
+    "plugins": ["expo-router", "expo-font"],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "appCategory": "Civic Technology / Digital Governance",
+      "geographicFocus": "Tamil Nadu, India"
+    }
+  }
+}
