@@ -7,8 +7,10 @@ import type {
   CitizenSuggestionDraft,
   FollowUpReminder,
   GramSabhaNote,
+  LearningTopicId,
   NotificationPreferences,
   OrganizedDocument,
+  QuizAttempt,
   SavedChecklist,
   SavedLetterDraft,
   StatusTimelineEvent,
@@ -35,6 +37,8 @@ interface PersistedAppState {
   notificationPrefs: NotificationPreferences;
   gramSabhaNotes: GramSabhaNote[];
   suggestionDrafts: CitizenSuggestionDraft[];
+  completedModuleIds: LearningTopicId[];
+  quizAttempts: QuizAttempt[];
 }
 
 const DEFAULT_NOTIFICATION_PREFS: NotificationPreferences = {
@@ -91,6 +95,8 @@ const DEFAULT_STATE: PersistedAppState = {
   notificationPrefs: DEFAULT_NOTIFICATION_PREFS,
   gramSabhaNotes: [],
   suggestionDrafts: [],
+  completedModuleIds: [],
+  quizAttempts: [],
 };
 
 interface AppContextValue extends PersistedAppState {
@@ -127,6 +133,8 @@ interface AppContextValue extends PersistedAppState {
   deleteGramSabhaNote: (id: string) => void;
   addSuggestionDraft: (draft: CitizenSuggestionDraft) => void;
   deleteSuggestionDraft: (id: string) => void;
+  toggleModuleComplete: (topicId: LearningTopicId) => void;
+  recordQuizAttempt: (attempt: QuizAttempt) => void;
   appendChatMessages: (messages: AiChatMessage[]) => void;
   flagAiMessage: (id: string) => void;
   clearChatHistory: () => void;
@@ -155,6 +163,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
           reminders: saved.reminders ?? [],
           gramSabhaNotes: saved.gramSabhaNotes ?? [],
           suggestionDrafts: saved.suggestionDrafts ?? [],
+          completedModuleIds: saved.completedModuleIds ?? [],
+          quizAttempts: saved.quizAttempts ?? [],
           chatMessages:
             saved.chatMessages && saved.chatMessages.length > 0 ? saved.chatMessages : INITIAL_CHAT,
         });
@@ -461,6 +471,28 @@ export function AppProvider({ children }: { children: ReactNode }) {
     [commitState],
   );
 
+  const toggleModuleComplete = useCallback(
+    (topicId: LearningTopicId) => {
+      commitState((prev) => ({
+        ...prev,
+        completedModuleIds: prev.completedModuleIds.includes(topicId)
+          ? prev.completedModuleIds.filter((id) => id !== topicId)
+          : [...prev.completedModuleIds, topicId],
+      }));
+    },
+    [commitState],
+  );
+
+  const recordQuizAttempt = useCallback(
+    (attempt: QuizAttempt) => {
+      commitState((prev) => ({
+        ...prev,
+        quizAttempts: [attempt, ...prev.quizAttempts].slice(0, 40),
+      }));
+    },
+    [commitState],
+  );
+
   const appendChatMessages = useCallback(
     (messages: AiChatMessage[]) => {
       commitState((prev) => ({
@@ -514,6 +546,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
       deleteGramSabhaNote,
       addSuggestionDraft,
       deleteSuggestionDraft,
+      toggleModuleComplete,
+      recordQuizAttempt,
       appendChatMessages,
       flagAiMessage,
       clearChatHistory,
@@ -544,6 +578,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
       deleteGramSabhaNote,
       addSuggestionDraft,
       deleteSuggestionDraft,
+      toggleModuleComplete,
+      recordQuizAttempt,
       appendChatMessages,
       flagAiMessage,
       clearChatHistory,

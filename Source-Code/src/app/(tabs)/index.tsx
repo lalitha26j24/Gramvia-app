@@ -248,6 +248,24 @@ export default function HomeScreen() {
         message={AWARENESS_TIPS[tipIndex]}
       />
 
+      {/* Civic Learning & Digital Seva Academy */}
+      <SectionHeader
+        title="Civic Learning & Academy"
+        actionLabel="Open Academy"
+        onActionPress={() => router.push('/academy')}
+      />
+      <AppCard onPress={() => router.push('/academy')}>
+        <View style={styles.officeRow}>
+          <Ionicons name="school-outline" size={24} color={colors.secondary} />
+          <View style={styles.flex1}>
+            <AppText variant="subheading">Learn Rights, Quizzes & Digital Seva</AppText>
+            <AppText variant="caption" tone="secondary">
+              8 bite-sized lessons, interactive quizzes with mastery tracking, and official guides for UMANG, e-Sevai, DigiLocker, MyGov & CPGRAMS.
+            </AppText>
+          </View>
+        </View>
+      </AppCard>
+
       {/* Latest Verified Announcements */}
       <SectionHeader title={t.home.announcements} />
       <View style={styles.stack}>

@@ -376,5 +376,59 @@ export interface CitizenSuggestionDraft {
   isOfficialRecord: false;
 }
 
+export type LearningTopicId =
+  | 'panchayat-responsibilities'
+  | 'gram-sabha'
+  | 'citizen-rights'
+  | 'government-schemes'
+  | 'application-procedures'
+  | 'public-grievance'
+  | 'digital-services'
+  | 'online-safety';
+
+export interface LearningModule {
+  id: LearningTopicId;
+  title: string;
+  summary: string;
+  readTimeMinutes: number;
+  lessons: string[];
+  keyTakeaway: string;
+  officialPortalUrl?: string;
+}
+
+export type QuizQuestionType = 'mcq' | 'true_false' | 'scenario';
+
+export interface QuizQuestion {
+  id: string;
+  topicId: LearningTopicId;
+  type: QuizQuestionType;
+  prompt: string;
+  options: string[];
+  correctIndex: number;
+  explanation: string;
+}
+
+export interface QuizAttempt {
+  id: string;
+  topicId: LearningTopicId | 'mixed';
+  topicLabel: string;
+  score: number;
+  total: number;
+  percent: number;
+  completedAt: string;
+}
+
+export interface DigitalPlatformGuide {
+  id: string;
+  name: string;
+  purpose: string;
+  whoUsesIt: string;
+  officialUrl: string;
+  guidedSteps: string[];
+  safetyReminder: string;
+  source: SourceVerification;
+}
+
+
 
 

@@ -27,6 +27,7 @@ function ThemedRootStack() {
         <Stack.Screen name="documents" />
         <Stack.Screen name="offices" />
         <Stack.Screen name="village" />
+        <Stack.Screen name="academy" />
         <Stack.Screen name="guide/[id]" />
         <Stack.Screen name="service/[id]" />
       </Stack>
