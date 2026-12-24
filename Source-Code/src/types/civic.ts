@@ -133,14 +133,29 @@ export interface GovScheme {
   source: SourceVerification;
 }
 
+export type OfficeFacilityType =
+  | 'gram_panchayat'
+  | 'bdo'
+  | 'district_panchayat'
+  | 'esevai'
+  | 'taluk'
+  | 'collectorate'
+  | 'facility';
+
 export interface GovOffice {
   id: string;
   name: string;
   level: 'Village' | 'Block' | 'Taluk' | 'District' | 'State Portal';
+  officeType: OfficeFacilityType;
   handles: string[];
+  serviceIds: string[];
+  contactGuidance: string;
   typicalHoursNote: string;
+  verifiedHoursStatus: 'verify_locally' | 'online_24x7';
   officialPortalUrl?: string;
   addressGuidance: string;
+  mapQueryKeyword: string;
+  coordinates?: { latitude: number; longitude: number };
   source: SourceVerification;
 }
 
