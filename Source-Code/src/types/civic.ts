@@ -331,4 +331,50 @@ export interface NotificationPreferences {
   reminderDaysBefore: 0 | 1 | 3 | 7;
 }
 
+export type DevelopmentProjectCategory =
+  | 'Water'
+  | 'Sanitation'
+  | 'Roads'
+  | 'Lighting'
+  | 'Livelihoods'
+  | 'Community Assets';
+
+export interface PublicDevelopmentPlanItem {
+  id: string;
+  title: string;
+  category: DevelopmentProjectCategory;
+  description: string;
+  progressStatusNote: string;
+  financialInfoNote: string;
+  publicAssetType: string;
+  officialPortalUrl: string;
+  lastUpdatedDate: string;
+  source: SourceVerification;
+}
+
+export interface GramSabhaAgendaItem {
+  id: string;
+  topic: string;
+  simpleExplanation: string;
+  suggestedQuestions: string[];
+}
+
+export interface GramSabhaNote {
+  id: string;
+  meetingLabel: string;
+  notes: string;
+  createdAt: string;
+  isPersonalDraft: true;
+}
+
+export interface CitizenSuggestionDraft {
+  id: string;
+  topic: string;
+  areaOrWard: string;
+  proposalText: string;
+  createdAt: string;
+  isOfficialRecord: false;
+}
+
+
 

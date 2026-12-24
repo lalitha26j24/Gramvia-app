@@ -4,7 +4,9 @@ import type { ReactNode } from 'react';
 import { getStoredJson, setStoredJson } from '@/services/storage';
 import type {
   AiChatMessage,
+  CitizenSuggestionDraft,
   FollowUpReminder,
+  GramSabhaNote,
   NotificationPreferences,
   OrganizedDocument,
   SavedChecklist,
@@ -31,6 +33,8 @@ interface PersistedAppState {
   trackedApplications: TrackedApplication[];
   reminders: FollowUpReminder[];
   notificationPrefs: NotificationPreferences;
+  gramSabhaNotes: GramSabhaNote[];
+  suggestionDrafts: CitizenSuggestionDraft[];
 }
 
 const DEFAULT_NOTIFICATION_PREFS: NotificationPreferences = {
@@ -85,6 +89,8 @@ const DEFAULT_STATE: PersistedAppState = {
   trackedApplications: [],
   reminders: [],
   notificationPrefs: DEFAULT_NOTIFICATION_PREFS,
+  gramSabhaNotes: [],
+  suggestionDrafts: [],
 };
 
 interface AppContextValue extends PersistedAppState {
@@ -117,6 +123,10 @@ interface AppContextValue extends PersistedAppState {
   toggleReminderDone: (id: string) => void;
   deleteReminder: (id: string) => void;
   updateNotificationPrefs: (updates: Partial<NotificationPreferences>) => void;
+  addGramSabhaNote: (note: GramSabhaNote) => void;
+  deleteGramSabhaNote: (id: string) => void;
+  addSuggestionDraft: (draft: CitizenSuggestionDraft) => void;
+  deleteSuggestionDraft: (id: string) => void;
   appendChatMessages: (messages: AiChatMessage[]) => void;
   flagAiMessage: (id: string) => void;
   clearChatHistory: () => void;
@@ -143,6 +153,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
           },
           trackedApplications: saved.trackedApplications ?? [],
           reminders: saved.reminders ?? [],
+          gramSabhaNotes: saved.gramSabhaNotes ?? [],
+          suggestionDrafts: saved.suggestionDrafts ?? [],
           chatMessages:
             saved.chatMessages && saved.chatMessages.length > 0 ? saved.chatMessages : INITIAL_CHAT,
         });
@@ -409,6 +421,46 @@ export function AppProvider({ children }: { children: ReactNode }) {
     [commitState],
   );
 
+  const addGramSabhaNote = useCallback(
+    (note: GramSabhaNote) => {
+      commitState((prev) => ({
+        ...prev,
+        gramSabhaNotes: [note, ...prev.gramSabhaNotes].slice(0, 30),
+      }));
+    },
+    [commitState],
+  );
+
+  const deleteGramSabhaNote = useCallback(
+    (id: string) => {
+      commitState((prev) => ({
+        ...prev,
+        gramSabhaNotes: prev.gramSabhaNotes.filter((n) => n.id !== id),
+      }));
+    },
+    [commitState],
+  );
+
+  const addSuggestionDraft = useCallback(
+    (draft: CitizenSuggestionDraft) => {
+      commitState((prev) => ({
+        ...prev,
+        suggestionDrafts: [draft, ...prev.suggestionDrafts].slice(0, 30),
+      }));
+    },
+    [commitState],
+  );
+
+  const deleteSuggestionDraft = useCallback(
+    (id: string) => {
+      commitState((prev) => ({
+        ...prev,
+        suggestionDrafts: prev.suggestionDrafts.filter((d) => d.id !== id),
+      }));
+    },
+    [commitState],
+  );
+
   const appendChatMessages = useCallback(
     (messages: AiChatMessage[]) => {
       commitState((prev) => ({
@@ -458,6 +510,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
       toggleReminderDone,
       deleteReminder,
       updateNotificationPrefs,
+      addGramSabhaNote,
+      deleteGramSabhaNote,
+      addSuggestionDraft,
+      deleteSuggestionDraft,
       appendChatMessages,
       flagAiMessage,
       clearChatHistory,
@@ -484,6 +540,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
       toggleReminderDone,
       deleteReminder,
       updateNotificationPrefs,
+      addGramSabhaNote,
+      deleteGramSabhaNote,
+      addSuggestionDraft,
+      deleteSuggestionDraft,
       appendChatMessages,
       flagAiMessage,
       clearChatHistory,

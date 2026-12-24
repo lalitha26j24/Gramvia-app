@@ -264,7 +264,24 @@ export default function HomeScreen() {
       </View>
 
       {/* Village Development Highlights */}
-      <SectionHeader title={t.home.development} />
+      <SectionHeader
+        title={t.home.development}
+        actionLabel="Explore Village"
+        onActionPress={() => router.push('/village')}
+      />
+      <AppCard variant="tinted" onPress={() => router.push('/village')}>
+        <View style={styles.officeRow}>
+          <Ionicons name="people-outline" size={24} color={colors.primary} />
+          <View style={styles.flex1}>
+            <AppText variant="subheading" tone="brand">
+              Village Development & Gram Sabha Companion
+            </AppText>
+            <AppText variant="caption" tone="secondary">
+              Explore GPDP plans, eGramSwaraj links, Gram Sabha question prep, personal notes, and privacy-safe issue map.
+            </AppText>
+          </View>
+        </View>
+      </AppCard>
       <View style={styles.stack}>
         {DEVELOPMENT_HIGHLIGHTS.map((dev) => (
           <AppCard key={dev.id}>
