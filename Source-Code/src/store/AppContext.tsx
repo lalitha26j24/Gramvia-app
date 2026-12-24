@@ -4,9 +4,14 @@ import type { ReactNode } from 'react';
 import { getStoredJson, setStoredJson } from '@/services/storage';
 import type {
   AiChatMessage,
+  FollowUpReminder,
+  NotificationPreferences,
   OrganizedDocument,
   SavedChecklist,
   SavedLetterDraft,
+  StatusTimelineEvent,
+  TrackedApplication,
+  TrackedApplicationStatus,
   UserProfile,
   VillageIssueReport,
 } from '@/types/civic';
@@ -23,7 +28,17 @@ interface PersistedAppState {
   documents: OrganizedDocument[];
   issues: VillageIssueReport[];
   chatMessages: AiChatMessage[];
+  trackedApplications: TrackedApplication[];
+  reminders: FollowUpReminder[];
+  notificationPrefs: NotificationPreferences;
 }
+
+const DEFAULT_NOTIFICATION_PREFS: NotificationPreferences = {
+  followUpRemindersEnabled: true,
+  checklistRemindersEnabled: true,
+  gramSabhaAlertsEnabled: true,
+  reminderDaysBefore: 3,
+};
 
 const DEFAULT_PROFILE: UserProfile = {
   isGuest: true,
@@ -67,6 +82,9 @@ const DEFAULT_STATE: PersistedAppState = {
   documents: [],
   issues: [],
   chatMessages: INITIAL_CHAT,
+  trackedApplications: [],
+  reminders: [],
+  notificationPrefs: DEFAULT_NOTIFICATION_PREFS,
 };
 
 interface AppContextValue extends PersistedAppState {
@@ -83,6 +101,22 @@ interface AppContextValue extends PersistedAppState {
   deleteDocument: (id: string) => void;
   addIssueReport: (report: VillageIssueReport) => void;
   deleteIssueReport: (id: string) => void;
+  addTrackedApplication: (app: TrackedApplication) => void;
+  updateTrackedApplication: (
+    id: string,
+    updates: {
+      status?: TrackedApplicationStatus;
+      officialReferenceNumber?: string;
+      followUpDate?: string;
+      followUpNotes?: string;
+      timelineNote?: string;
+    },
+  ) => void;
+  deleteTrackedApplication: (id: string) => void;
+  addReminder: (reminder: FollowUpReminder) => void;
+  toggleReminderDone: (id: string) => void;
+  deleteReminder: (id: string) => void;
+  updateNotificationPrefs: (updates: Partial<NotificationPreferences>) => void;
   appendChatMessages: (messages: AiChatMessage[]) => void;
   flagAiMessage: (id: string) => void;
   clearChatHistory: () => void;
@@ -103,6 +137,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
           ...DEFAULT_STATE,
           ...saved,
           profile: { ...DEFAULT_PROFILE, ...(saved.profile ?? {}) },
+          notificationPrefs: {
+            ...DEFAULT_NOTIFICATION_PREFS,
+            ...(saved.notificationPrefs ?? {}),
+          },
+          trackedApplications: saved.trackedApplications ?? [],
+          reminders: saved.reminders ?? [],
           chatMessages:
             saved.chatMessages && saved.chatMessages.length > 0 ? saved.chatMessages : INITIAL_CHAT,
         });
@@ -248,6 +288,127 @@ export function AppProvider({ children }: { children: ReactNode }) {
     [commitState],
   );
 
+  const addTrackedApplication = useCallback(
+    (app: TrackedApplication) => {
+      commitState((prev) => ({
+        ...prev,
+        trackedApplications: [app, ...prev.trackedApplications].slice(0, 40),
+      }));
+    },
+    [commitState],
+  );
+
+  const updateTrackedApplication = useCallback(
+    (
+      id: string,
+      updates: {
+        status?: TrackedApplicationStatus;
+        officialReferenceNumber?: string;
+        followUpDate?: string;
+        followUpNotes?: string;
+        timelineNote?: string;
+      },
+    ) => {
+      commitState((prev) => ({
+        ...prev,
+        trackedApplications: prev.trackedApplications.map((app) => {
+          if (app.id !== id) return app;
+          const now = new Date().toISOString();
+          const newTimeline: StatusTimelineEvent[] = [...app.timeline];
+
+          if (updates.status && updates.status !== app.status) {
+            newTimeline.unshift({
+              id: `ev-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+              date: now,
+              label: `Status updated manually to ${updates.status.replace(/_/g, ' ')}`,
+              note: updates.timelineNote,
+              source: 'local_manual',
+            });
+          } else if (updates.timelineNote && updates.timelineNote.trim()) {
+            newTimeline.unshift({
+              id: `ev-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+              date: now,
+              label: 'Follow-up note added',
+              note: updates.timelineNote.trim(),
+              source: 'local_manual',
+            });
+          }
+
+          return {
+            ...app,
+            status: updates.status ?? app.status,
+            statusSource: updates.status ? 'local_manual' : app.statusSource,
+            officialReferenceNumber:
+              updates.officialReferenceNumber !== undefined
+                ? updates.officialReferenceNumber.trim() || undefined
+                : app.officialReferenceNumber,
+            referenceIsVerified:
+              updates.officialReferenceNumber !== undefined ? false : app.referenceIsVerified,
+            followUpDate:
+              updates.followUpDate !== undefined
+                ? updates.followUpDate.trim() || undefined
+                : app.followUpDate,
+            followUpNotes:
+              updates.followUpNotes !== undefined ? updates.followUpNotes : app.followUpNotes,
+            timeline: newTimeline.slice(0, 30),
+            updatedAt: now,
+          };
+        }),
+      }));
+    },
+    [commitState],
+  );
+
+  const deleteTrackedApplication = useCallback(
+    (id: string) => {
+      commitState((prev) => ({
+        ...prev,
+        trackedApplications: prev.trackedApplications.filter((a) => a.id !== id),
+      }));
+    },
+    [commitState],
+  );
+
+  const addReminder = useCallback(
+    (reminder: FollowUpReminder) => {
+      commitState((prev) => ({
+        ...prev,
+        reminders: [reminder, ...prev.reminders].slice(0, 50),
+      }));
+    },
+    [commitState],
+  );
+
+  const toggleReminderDone = useCallback(
+    (id: string) => {
+      commitState((prev) => ({
+        ...prev,
+        reminders: prev.reminders.map((r) => (r.id === id ? { ...r, done: !r.done } : r)),
+      }));
+    },
+    [commitState],
+  );
+
+  const deleteReminder = useCallback(
+    (id: string) => {
+      commitState((prev) => ({
+        ...prev,
+        reminders: prev.reminders.filter((r) => r.id !== id),
+      }));
+    },
+    [commitState],
+  );
+
+  const updateNotificationPrefs = useCallback(
+    (updates: Partial<NotificationPreferences>) => {
+      commitState((prev) => ({
+        ...prev,
+        notificationPrefs: { ...prev.notificationPrefs, ...updates },
+      }));
+    },
+    [commitState],
+  );
+
   const appendChatMessages = useCallback(
     (messages: AiChatMessage[]) => {
       commitState((prev) => ({
@@ -290,6 +451,13 @@ export function AppProvider({ children }: { children: ReactNode }) {
       deleteDocument,
       addIssueReport,
       deleteIssueReport,
+      addTrackedApplication,
+      updateTrackedApplication,
+      deleteTrackedApplication,
+      addReminder,
+      toggleReminderDone,
+      deleteReminder,
+      updateNotificationPrefs,
       appendChatMessages,
       flagAiMessage,
       clearChatHistory,
@@ -309,6 +477,13 @@ export function AppProvider({ children }: { children: ReactNode }) {
       deleteDocument,
       addIssueReport,
       deleteIssueReport,
+      addTrackedApplication,
+      updateTrackedApplication,
+      deleteTrackedApplication,
+      addReminder,
+      toggleReminderDone,
+      deleteReminder,
+      updateNotificationPrefs,
       appendChatMessages,
       flagAiMessage,
       clearChatHistory,

@@ -263,3 +263,57 @@ export interface UserProfile {
   registeredAt?: string;
 }
 
+export type TrackerStatusSource = 'local_manual' | 'verified_official';
+
+export type TrackedApplicationStatus =
+  | 'preparing'
+  | 'ready_to_submit'
+  | 'manually_submitted'
+  | 'follow_up_needed'
+  | 'completed_local';
+
+export interface StatusTimelineEvent {
+  id: string;
+  date: string;
+  label: string;
+  note?: string;
+  source: TrackerStatusSource;
+}
+
+export interface TrackedApplication {
+  id: string;
+  title: string;
+  serviceName: string;
+  responsibleOffice: string;
+  officialReferenceNumber?: string;
+  referenceIsVerified: boolean;
+  status: TrackedApplicationStatus;
+  statusSource: TrackerStatusSource;
+  followUpDate?: string; // YYYY-MM-DD
+  followUpNotes: string;
+  timeline: StatusTimelineEvent[];
+  createdAt: string;
+  updatedAt: string;
+}
+
+export type ReminderCategory = 'application' | 'complaint' | 'checklist' | 'other';
+
+export interface FollowUpReminder {
+  id: string;
+  title: string;
+  dueDate: string; // YYYY-MM-DD
+  category: ReminderCategory;
+  note?: string;
+  linkedId?: string;
+  done: boolean;
+  createdAt: string;
+}
+
+export interface NotificationPreferences {
+  followUpRemindersEnabled: boolean;
+  checklistRemindersEnabled: boolean;
+  gramSabhaAlertsEnabled: boolean;
+  reminderDaysBefore: 0 | 1 | 3 | 7;
+}
+
+
