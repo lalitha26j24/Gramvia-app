@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [0eb1846] - 2026-12-24 15:54:11 IST
+
+- **Progression**: `17914a1` --> `4262798` --> `0eb1846`
+- **Old Commit Hash**: `17914a1`
+- **New Commit Hash**: `0eb1846`
+- **Timestamp (IST)**: `2026-12-24 15:54:11 IST`
+- **Commit Message**: `feat(phase-19): add civic learning academy, quiz engine, and Digital Seva guides`
+
+### Progression Summary
+Implemented Phase 19 (Civic Learning, Citizen Rights, and Digital Seva Academy) in `Source-Code/` with 8 learning modules, read-aloud lesson playback, completion tracking, and official links.
+Added a 12-question Quiz Engine (`src/services/academyEngine.ts`, `src/data/academy.ts`) supporting MCQ, True/False, and Scenario questions, topic/mixed modes, immediate explanations, score history, and mastery tiers.
+Added Digital Seva Academy guides with safe instructions and official HTTPS links for UMANG, TN e-Sevai, DigiLocker, MyGov, CPGRAMS, CM Helpline, and eGramSwaraj, built `src/app/academy.tsx`, linked from Home, and added unit tests plus `docs/PHASE_19_ACADEMY.md`.
+Verified `tsc --noEmit` (0 errors), ESLint (0 errors), Jest (6/6 suites, 26/26 tests passed), and Expo web export (998 modules, 22 route bundles).
+
+### Keylogger Report
+`setup/keylogger/Windows/logs/` contains five local session logs from 2026-12-24; newest file is `2026-12-24__15-02-46.log` (102 B) following `2026-12-24__14-47-42.log` (5.8 KB).
+Log files remain local and gitignored; no raw keystrokes are copied into this changelog.
+Phase 19 implementation, tests, and verification runs were performed through the AI coding assistant.
+
+---
+
 ## [17914a1] - 2026-12-24 15:48:06 IST
 
 - **Progression**: `9ecbf58` --> `45c4dc3` --> `17914a1`
