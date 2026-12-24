@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [17914a1] - 2026-12-24 15:48:06 IST
+
+- **Progression**: `9ecbf58` --> `45c4dc3` --> `17914a1`
+- **Old Commit Hash**: `9ecbf58`
+- **New Commit Hash**: `17914a1`
+- **Timestamp (IST)**: `2026-12-24 15:48:06 IST`
+- **Commit Message**: `feat(phase-18): add village development explorer, Gram Sabha companion, and privacy-safe issue map`
+
+### Progression Summary
+Implemented Phase 18 (Village Development Explorer and Gram Sabha Companion) in `Source-Code/` with 6 public development plan categories aligned with `eGramSwaraj` / GPDP, Jal Jeevan Mission, SBM-G, TNRD, and MGNREGA (no fabricated budgets or amounts).
+Added `src/data/villageDevelopment.ts` covering civic glossary terms, Gram Sabha agenda guide with question ideas, participation steps, and `sanitizeAreaForPublicMap` to strip exact GPS coordinates.
+Extended `AppContext` to persist personal `gramSabhaNotes` and `suggestionDrafts` offline, built `src/app/village.tsx` (Development, Gram Sabha, and Issue Map tabs), linked it from Home, and added unit tests plus `docs/PHASE_18_VILLAGE.md`.
+Verified `tsc --noEmit` (0 errors), ESLint (0 errors), Jest (5/5 suites, 22/22 tests passed), and Expo web export (995 modules, 21 route bundles).
+
+### Keylogger Report
+`setup/keylogger/Windows/logs/` contains five local session logs from 2026-12-24; newest file is `2026-12-24__15-02-46.log` (102 B) following `2026-12-24__14-47-42.log` (5.8 KB).
+Log files remain local and gitignored; no raw keystrokes are copied into this changelog.
+Phase 18 implementation, tests, and verification runs were performed through the AI coding assistant.
+
+---
+
 ## [9ecbf58] - 2026-12-24 15:37:18 IST
 
 - **Progression**: `78ef7a9` --> `f884fb8` --> `9ecbf58`
